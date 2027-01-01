@@ -5,7 +5,7 @@
  *
  * The module supplies the engine (an overlay the site's CSS cannot reach, an
  * on/off button the visitor controls, scheduling and settings); each occasion
- * is a plugin declared through hook_seasonal_effects_info(). Four come with
+ * is a plugin declared through hook_seasonal_effects_info(). Six come with
  * the module and any other module can add its own.
  */
 
@@ -51,7 +51,9 @@ function seasonal_effects_menu() {
  * Implements hook_seasonal_effects_info().
  */
 function seasonal_effects_seasonal_effects_info() {
-  $path = backdrop_get_path('module', 'seasonal_effects') . '/js/effects/';
+  $module_path = backdrop_get_path('module', 'seasonal_effects');
+  $path = $module_path . '/js/effects/';
+  $fireworks = $module_path . '/js/fireworks.js';
   return array(
     'halloween' => array(
       'label' => t('Halloween'),
@@ -65,11 +67,22 @@ function seasonal_effects_seasonal_effects_info() {
     'bonfire_night' => array(
       'label' => t('Bonfire Night'),
       'description' => t('Fireworks burst over the page now and then.'),
-      'js' => $path . 'bonfire_night.js',
+      'js' => array($fireworks, $path . 'bonfire_night.js'),
       'schedule' => 'fixed',
       'start' => '11-01',
       'end' => '11-06',
       'weight' => 1,
+    ),
+    // Lighter than Christmas, so it still gets its turn on a site that runs
+    // Christmas to Twelfth Night.
+    'new_year' => array(
+      'label' => t('New Year'),
+      'description' => t('Fireworks, and "Happy New Year!" popping up around the page. Click one and it goes off as a firework.'),
+      'js' => array($fireworks, $path . 'new_year.js'),
+      'schedule' => 'fixed',
+      'start' => '01-01',
+      'end' => '01-03',
+      'weight' => 2,
     ),
     'christmas' => array(
       'label' => t('Christmas'),
@@ -77,8 +90,8 @@ function seasonal_effects_seasonal_effects_info() {
       'js' => $path . 'christmas.js',
       'schedule' => 'fixed',
       'start' => '12-01',
-      'end' => '01-06',
-      'weight' => 2,
+      'end' => '12-31',
+      'weight' => 3,
     ),
     'easter' => array(
       'label' => t('Easter'),
@@ -87,7 +100,7 @@ function seasonal_effects_seasonal_effects_info() {
       'schedule' => 'easter',
       'start' => -2,
       'end' => 1,
-      'weight' => 3,
+      'weight' => 4,
     ),
     'thanksgiving' => array(
       'label' => t('Thanksgiving'),
@@ -96,7 +109,7 @@ function seasonal_effects_seasonal_effects_info() {
       'schedule' => 'thanksgiving',
       'start' => -3,
       'end' => 1,
-      'weight' => 4,
+      'weight' => 5,
     ),
   );
 }
@@ -335,7 +348,9 @@ function seasonal_effects_preprocess_page(&$variables) {
     ),
   ), 'setting');
   backdrop_add_js($module_path . '/js/seasonal_effects.js', array('weight' => 10));
-  backdrop_add_js($effects[$name]['js'], array('weight' => 11));
+  foreach ((array) $effects[$name]['js'] as $file) {
+    backdrop_add_js($file, array('weight' => 11));
+  }
 }
 
 /**
