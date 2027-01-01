@@ -35,7 +35,8 @@
  *   Effects keyed by machine name. Each is an array with:
  *   - label: The name shown on the settings page and to visitors.
  *   - description: (optional) One sentence for the settings page.
- *   - js: Path to the effect's script, from the Backdrop root.
+ *   - js: Path to the effect's script, from the Backdrop root, or an array of
+ *     paths, loaded in order.
  *   - schedule: 'fixed' for the same dates every year, or a key of
  *     seasonal_effects_anchors() ('easter', 'thanksgiving') for a moving date.
  *   - start, end: The default dates. For 'fixed', month and day as MM-DD;

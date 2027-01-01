@@ -11,7 +11,8 @@ Each effect has:
 - **Run on these dates**: tick to use it.
 - **First day / Last day** (fixed dates): month and day as `MM-DD`. Both days
   are included. A last day earlier than the first runs into the new year, so
-  Christmas from `12-01` to `01-06` covers Twelfth Night.
+  Christmas from `12-01` to `01-06` would cover Twelfth Night. By default it
+  stops on `12-31` and New Year takes over at midnight.
 - **Start / End in days** (Easter and Thanksgiving): counted from Easter
   Sunday or US Thanksgiving Day, which are worked out each year. Easter's
   default, -2 to 1, is Good Friday to Easter Monday.
@@ -36,8 +37,8 @@ on.
 
 The **Preview on the home page** link beside each effect opens the site with
 that effect running, whatever the date, at three times the usual pace. You can
-add `?seasonal-effect=halloween` (or `bonfire_night`, `christmas`, `easter`,
-`thanksgiving`) to any page yourself. Only users with *Administer seasonal
+add `?seasonal-effect=halloween` (or `bonfire_night`, `new_year`, `christmas`,
+`easter`, `thanksgiving`) to any page yourself. Only users with *Administer seasonal
 effects* can preview; for everyone else the parameter is ignored.
 
 ## Caching
@@ -57,6 +58,11 @@ Every minute or so a present appears at the foot of the page and a gremlin
 creeps towards it. Click him to squash him; if he reaches the present he runs
 off with it. Each visitor's score for the year is kept in their browser and
 shown when they squash one.
+
+## New Year greetings
+
+"Happy New Year!" appears at random points on the page and fades after about
+ten seconds. Click one and it vanishes in a firework.
 
 ## Adding your own effect
 
